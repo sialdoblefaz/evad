@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hospital Central Dr. Ramón Carrillo – Evaluación de Desempeño</title>
+<style>
+    :root{
+    --teal:#00afab;
+    --teal-dark:#018e8a;
+    --teal-tint:#e6f8f7;
+    --blue:#013ca6;
+    --blue-deep:#012b78;
+    --ink:#1c2733;
+    --muted:#5b6b76;
+    --line:#bfe3e1;
+    --line-soft:#d9e6e9;
+    --warn-bg:#fff8e6;
+    --warn-line:#e8c766;
+    --topbar-h:5px;
+    --bottombar-h:64px;
+  }
+  
+  /* Fix para Google Sites - Logo (solo tablet/desktop, NO celular) */
+  @media (min-width:641px){
+    .header {
+      flex-wrap: nowrap;
+    }
+    .logo-area {
+      flex-shrink: 0;
+      min-width: 150px;
+      flex-grow: 0;
+    }
+    .logo-area img {
+      height: 58px;
+      width: auto;
+      min-width: 100px;
+      object-fit: contain;
+      display: block;
+    }
+    .header-title {
+      flex-shrink: 1;
+      min-width: 180px;
+    }
+  }
+  
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  html, body{ max-width:100%; overflow-x:hidden; }
+  .sr-only{
+    position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+    overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+  }
+  body{
+    font-family:'Segoe UI',Arial,sans-serif;
+    background:#f2f6f6;
+    color:var(--ink);
+    line-height:1.45;
+    padding:calc(var(--topbar-h) + 14px) 14px calc(var(--bottombar-h) + 18px);
+  }
+  .progreso-linea{
+    position:fixed; top:0; left:0; width:100%; height:var(--topbar-h);
+    background:#dbe8ea; z-index:300;
+  }
+  .progreso-linea-fill{
+    height:100%; width:0%; background:linear-gradient(90deg,var(--teal),var(--blue));
+    transition:width .25s ease;
+  }
+  .barra-flotante{
+    position:fixed; left:0; bottom:0; width:100%; z-index:280;
+    background:#fff; border-top:1px solid var(--line-soft);
+    box-shadow:0 -4px 16px rgba(1,60,166,.10);
+    padding:9px 14px;
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    flex-wrap:wrap;
+  }
+  .barra-flotante .progreso-info{
+    display:flex; flex-direction:column; gap:2px; min-width:120px;
+  }
+  .barra-flotante .progreso-texto{
+    font-size:11.5px; font-weight:700; color:var(--blue-deep);
+  }
+  .barra-flotante .autosave-texto{
+    font-size:10px; color:var(--muted); min-height:12px;
+  }
+  .barra-flotante .botones-accion{
+    display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;
+    max-width:none; margin:0;
+  }
+  .sheet{
+    max-width:900px;
+    margin:0 auto;
+    background:#fff;
+    border-radius:10px;
+    box-shadow:0 4px 22px rgba(1,60,166,0.10);
+    padding:26px 30px 34px;
+  }
+  .header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:16px;
+    border-bottom:3px solid var(--teal);
+    padding-bottom:14px;
+    margin-bottom:6px;
+    flex-wrap:wrap;
+  }
+  .logo-area{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  flex-shrink: 0;  /* ← Agregar esto */
+  min-width: 150px; /* ← Y esto */
+}
+ .logo-area img{
+  height:58px;
+  width:auto;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+}
+  .header-title{text-align:right;}
+  .header-title .doc-name{
+    font-size:20px;
+    font-weight:700;
+    color:var(--blue);
+    letter-spacing:.3px;
+  }
+  .header-title .doc-sub{
+    font-size:12px;
+    color:var(--muted);
+    margin-top:2px;
+  }
+  .intro{
+    font-size:12.5px;
+    color:var(--muted);
+    background:var(--teal-tint);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:12px 14px;
+    margin:16px 0 20px;
+  }
+  .intro strong{color:var(--blue);}
+  .intro a{color:var(--blue);}
+  .intro code{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:1px 5px;
+    font-size:11.5px;
+    color:var(--blue-deep);
+  }
+  .section-title{
+    background:var(--blue);
+    color:#fff;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:.6px;
+    text-transform:uppercase;
+    padding:8px 14px;
+    border-radius:6px;
+    margin:26px 0 4px;
+  }
+  .section-title.alt{ background:var(--teal); }
+  .section-desc{
+    font-size:12px;
+    color:var(--muted);
+    margin:8px 2px 14px;
+  }
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px 20px;}
+  .field{margin-bottom:14px;}
+  .field label{
+    display:block;
+    font-size:12px;
+    font-weight:600;
+    color:var(--blue-deep);
+    margin-bottom:4px;
+  }
+  .field label .req{color:#c0392b;margin-left:2px;}
+  .field label .hint{
+    display:block;
+    font-weight:400;
+    color:var(--muted);
+    font-size:11px;
+    margin-top:1px;
+  }
+  input[type=text], input[type=date], input[type=tel], textarea, select{
+    width:100%;
+    font-family:inherit;
+    font-size:13.5px;
+    color:var(--ink);
+    padding:9px 10px;
+    border:1px solid #c6d2d6;
+    border-bottom:2px solid var(--teal);
+    border-radius:6px;
+    background:#fbfdfd;
+    outline:none;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  input:focus, textarea:focus, select:focus{
+    border-color:var(--blue);
+    box-shadow:0 0 0 3px rgba(1,60,166,0.12);
+    background:#fff;
+  }
+  input:invalid:not(:placeholder-shown){ border-bottom-color:#c0392b; }
+  textarea{ min-height:64px; resize:vertical; }
+  textarea.tall{ min-height:88px; }
+  .print-value{ display:none; }
+  .print-watermark, .print-running-header{ display:none; }
+  .notice{
+    background:var(--warn-bg);
+    border:1px solid var(--warn-line);
+    border-left:5px solid #d9a52b;
+    border-radius:8px;
+    padding:14px 16px;
+    margin:18px 0 22px;
+    font-size:12.5px;
+    color:#5a4a12;
+  }
+  .notice h4{
+    font-size:12.5px;
+    color:#8a6d0f;
+    text-transform:uppercase;
+    letter-spacing:.4px;
+    margin-bottom:8px;
+  }
+  .notice ul{ margin:6px 0 0 18px; }
+  .notice li{ margin-bottom:4px; }
+  .notice .escala-item{font-weight:700;}
+  fieldset.nivel-field{
+    max-width:320px; margin:0 0 20px; border:none; padding:0; min-width:0;
+  }
+  .nivel-field legend{
+    display:block;
+    width:100%;
+    font-size:12px;
+    font-weight:600;
+    color:var(--blue-deep);
+    margin-bottom:6px;
+    padding:0;
+  }
+  select.nivel-select{
+    width:100%;
+    appearance:none;
+    -webkit-appearance:none;
+    font-family:inherit;
+    font-size:13.5px;
+    font-weight:700;
+    color:var(--muted);
+    padding:10px 38px 10px 14px;
+    border:1.5px solid #cbd8db;
+    border-radius:8px;
+    background:#fbfdfd url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="9" viewBox="0 0 14 9"><path d="M1 1l6 6 6-6" stroke="%235b6b76" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>') no-repeat right 14px center;
+    cursor:pointer;
+    transition:all .15s;
+  }
+  select.nivel-select:focus{
+    outline:none;
+    border-color:var(--blue);
+    box-shadow:0 0 0 3px rgba(1,60,166,0.14);
+  }
+  select.nivel-select.val-cumple{
+    border-color:#2e9e5b; background-color:#eaf8ef; color:#217a44;
+    background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="9" viewBox="0 0 14 9"><path d="M1 1l6 6 6-6" stroke="%23217a44" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+  }
+  select.nivel-select.val-parcial{
+    border-color:#d9a52b; background-color:#fff6e2; color:#8a6d0f;
+    background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="9" viewBox="0 0 14 9"><path d="M1 1l6 6 6-6" stroke="%238a6d0f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+  }
+  select.nivel-select.val-nocumple{
+    border-color:#c0392b; background-color:#fdecea; color:#a5291b;
+    background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="9" viewBox="0 0 14 9"><path d="M1 1l6 6 6-6" stroke="%23a5291b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+  }
+  .firmas{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:26px;
+    margin-top:34px;
+  }
+  .firma-box{ text-align:center; }
+  .firma-linea{
+    border-bottom:1.5px solid var(--blue);
+    height:52px;
+    margin-bottom:6px;
+  }
+  .firma-caption{ font-size:11.5px; color:var(--muted); }
+  .firma-caption strong{ display:block; color:var(--blue-deep); font-size:12px; margin-bottom:1px; }
+  .firma-dni{ margin-top:8px; }
+  .firma-dni label{
+    display:block; font-size:10.5px; font-weight:600; color:var(--muted); margin-bottom:3px;
+  }
+  .firma-dni input{ text-align:center; max-width:220px; margin:0 auto; }
+  .lugar-fecha{ max-width:320px; margin:0 auto 30px; text-align:center; }
+  .botones-accion{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .btn-accion{
+    border:none;
+    border-radius:24px;
+    padding:10px 20px;
+    font-size:12.5px;
+    font-weight:700;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:transform .12s, box-shadow .12s;
+    white-space:nowrap;
+  }
+  .btn-accion:active{ transform:scale(.97); }
+  .btn-imprimir{ background:var(--blue); color:#fff; box-shadow:0 4px 14px rgba(1,60,166,.28); }
+  .btn-imprimir:hover{ background:var(--blue-deep); }
+  .btn-validar{ background:var(--teal); color:#fff; box-shadow:0 4px 14px rgba(0,175,171,.28); }
+  .btn-validar:hover{ background:var(--teal-dark); }
+  .btn-siguiente{ background:#fff; color:var(--blue); border:1.5px solid var(--blue); }
+  .btn-siguiente:hover{ background:var(--teal-tint); }
+  .status-msg{
+    position:fixed; left:0; right:0; bottom:var(--bottombar-h); z-index:290;
+    text-align:center;
+    font-size:12.5px;
+    font-weight:600;
+    min-height:16px;
+    pointer-events:none;
+  }
+  .status-msg:not(:empty){
+    padding:6px 10px; margin:0 auto; max-width:fit-content;
+    background:#fff; border-radius:8px; box-shadow:0 2px 10px rgba(0,0,0,.12);
+  }
+  .status-msg.ok{ color:var(--teal-dark); }
+  .status-msg.err{ color:#c0392b; }
+  .footer-note{
+    max-width:900px;
+    margin:22px auto 0;
+    text-align:center;
+    font-size:11px;
+    color:#8a99a0;
+  }
+  @media (max-width:640px){
+    :root{ --bottombar-h:100px; }
+    body{ padding:calc(var(--topbar-h) + 10px) 6px calc(var(--bottombar-h) + 14px); }
+    .sheet{ padding:18px 14px 26px; border-radius:8px; }
+    .header{ flex-direction:column; }
+    .header-title{ text-align:left; }
+    .grid2, .grid3{ grid-template-columns:1fr; }
+    .firmas{ grid-template-columns:1fr; }
+    fieldset.nivel-field{ max-width:100%; }
+    .barra-flotante{ flex-direction:column; align-items:stretch; gap:8px; }
+    .barra-flotante .progreso-info{ align-items:center; }
+    .barra-flotante .botones-accion{ justify-content:center; }
+    .btn-accion{ padding:9px 14px; font-size:12px; }
+  }
+  @media print{
+    @page{
+      size:A4; margin:14mm 12mm 14mm 12mm;
+      @bottom-center{
+        content:"Página " counter(page) " de " counter(pages);
+        font-size:8.5px; color:#7c8b91; font-family:'Segoe UI',Arial,sans-serif;
+      }
+    }
+    body{ background:#fff; padding:0; font-size:11.5px; line-height:1.3; }
+    .sheet{
+      box-shadow:none; border-radius:0; padding:0; max-width:100%;
+      display:table; width:100%; table-layout:fixed;
+    }
+    .form-body{ display:table-row-group; }
+    .progreso-linea, .barra-flotante, .status-msg, .footer-note{ display:none !important; }
+    .intro, .notice, .section-desc, .hint{ display:none !important; }
+    .print-hide{ display:none !important; }
+    .header{ padding-bottom:8px; margin-bottom:4px; border-bottom-width:2px; }
+    .logo-area img{ height:42px; }
+    .header-title .doc-name{ font-size:16px; }
+    .header-title .doc-sub{ font-size:10px; }
+    .pblock{ break-inside:avoid; margin-bottom:2px; }
+    .section-title{
+      break-after:avoid; font-size:11px; padding:4px 10px; margin:10px 0 6px; border-radius:3px;
+    }
+    .print-empty-note{
+      display:block !important; font-size:10px; font-style:italic; color:#8a99a0;
+      margin:-2px 0 8px 2px;
+    }
+    .grid2, .grid3{ gap:4px 16px; }
+    fieldset.nivel-field, .field{ break-inside:avoid; margin-bottom:6px; max-width:100%; }
+    .field label, .nivel-field legend{ font-size:10.5px; margin-bottom:2px; }
+    input[type=text], input[type=date], input[type=tel], textarea, select{
+      font-size:11px; padding:3px 4px; border:none; border-bottom:1px solid #99a7ab;
+      border-radius:0; background:#fff !important; box-shadow:none !important;
+    }
+    textarea{ display:none !important; }
+    .print-value{
+      display:block !important;
+      white-space:pre-wrap;
+      word-wrap:break-word;
+      font-size:11px;
+      line-height:1.35;
+      padding:3px 2px 4px;
+      border-bottom:1px solid #99a7ab;
+      min-height:14px;
+      color:var(--ink);
+    }
+    .print-value:empty::after{ content:"\00a0"; }
+    select.nivel-select{
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+      padding:3px 20px 3px 4px; background-position:right 4px center; font-size:11px;
+    }
+    .lugar-fecha{ margin:10px auto 14px; }
+    .firmas{ margin-top:16px; gap:16px; }
+    .firma-linea{ height:30px; }
+    .firma-dni{ margin-top:5px; }
+    .firma-dni input{ font-size:10.5px; padding:2px 4px; }
+    .bloque-cierre{
+      break-inside:avoid; page-break-inside:avoid;
+    }
+    .print-running-header{ display:table-header-group; }
+    .print-running-header-inner{
+      font-size:8.5px; color:var(--muted); border-bottom:1px solid var(--line-soft);
+      padding-bottom:3px; margin-bottom:8px;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .print-watermark{ display:none; }
+    body.form-invalid .print-watermark{
+      display:block; position:fixed; top:45%; left:0; width:100%; text-align:center;
+      transform:rotate(-28deg); font-size:78px; font-weight:800; letter-spacing:6px;
+      color:rgba(192,57,43,.16); z-index:1; pointer-events:none;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    body.form-invalid .print-watermark .sub{
+      display:block; font-size:16px; letter-spacing:2px; margin-top:6px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="progreso-linea" role="progressbar" aria-label="Progreso del formulario" aria-valuemin="0" aria-valuemax="21" aria-valuenow="0" id="progresoLinea">
+  <div class="progreso-linea-fill" id="progresoFill"></div>
+</div>
+
+<div class="print-watermark">BORRADOR<span class="sub">Campos obligatorios sin verificar</span></div>
+
+<form class="sheet" id="evalForm" novalidate>
+
+  <div class="print-running-header">
+    <div class="print-running-header-inner" id="printRunningHeader"></div>
+  </div>
+
+  <div class="form-body">
+
+  <div class="header">
+    <div class="logo-area">
+      <img src="data:image/png;base64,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" alt="Hospital Central Dr. Ramón Carrillo">
+    </div>
+    <div class="header-title">
+      <div class="doc-name">Evaluación de Desempeño</div>
+      <div class="doc-sub">Formulario institucional por defecto</div>
+    </div>
+  </div>
+
+  <div class="intro">
+    Este es el <strong>formulario institucional por defecto</strong> para evaluar el desempeño. Al estar derivado del perfil del puesto, para completarlo debe tener a disposición el documento actualizado del cargo que va a evaluar.
+    <br><br>
+    Se obtiene desde <strong>TASY</strong>, en la función <em>Consulta de la Calidad</em>, filtro Tipo de documento: <code>PP - Perfil de Puesto</code>. Tome nota del número de documento: <code>PP-(Iniciales del servicio)-N° interno</code>.
+    <br><br>
+    Si no lo posee o no está actualizado, puede solicitarlo a <a href="mailto:calidad@hrcsl.ar">calidad@hrcsl.ar</a>.
+  </div>
+
+  <div class="pblock">
+    <div class="section-title">Datos identificatorios del evaluador</div>
+    <div class="section-desc">Complete los datos del responsable evaluador. Todos los campos son obligatorios.</div>
+    <div class="grid3">
+      <div class="field">
+        <label for="ev_apellido">Apellido<span class="req" aria-label="obligatorio">*</span></label>
+        <input type="text" id="ev_apellido" name="ev_apellido" required autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="ev_nombre">Nombre<span class="req" aria-label="obligatorio">*</span></label>
+        <input type="text" id="ev_nombre" name="ev_nombre" required autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="ev_cargo">Cargo del evaluador<span class="req" aria-label="obligatorio">*</span></label>
+        <input type="text" id="ev_cargo" name="ev_cargo" required autocomplete="off">
+      </div>
+    </div>
+  </div>
+
+  <div class="pblock">
+    <div class="section-title">Datos identificatorios del evaluado</div>
+    <div class="section-desc">Complete los datos del personal evaluado. Todos los campos son obligatorios.</div>
+    <div class="grid3">
+      <div class="field">
+        <label for="do_apellido">Apellido<span class="req" aria-label="obligatorio">*</span></label>
+        <input type="text" id="do_apellido" name="do_apellido" required autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="do_nombre">Nombre<span class="req" aria-label="obligatorio">*</span></label>
+        <input type="text" id="do_nombre" name="do_nombre" required autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="do_dni">N° de DNI (sin puntos)<span class="req" aria-label="obligatorio">*</span></label>
+        <input type="text" id="do_dni" name="do_dni" inputmode="numeric" pattern="[0-9]*" required autocomplete="off">
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="field">
+        <label for="do_servicio">Servicio / Área<span class="req" aria-label="obligatorio">*</span></label>
+        <input type="text" id="do_servicio" name="do_servicio" list="dl_servicios" required autocomplete="off">
+        <datalist id="dl_servicios">
+          <option value="Guardia">
+          <option value="Clínica Médica">
+          <option value="Cirugía General">
+          <option value="Pediatría">
+          <option value="Terapia Intensiva (UTI)">
+          <option value="Enfermería">
+          <option value="Quirófano">
+          <option value="Laboratorio">
+          <option value="Diagnóstico por Imágenes">
+          <option value="Farmacia">
+          <option value="Cardiología">
+          <option value="Traumatología">
+          <option value="Oncología">
+          <option value="Kinesiología">
+          <option value="Salud Mental">
+          <option value="Nutrición / Alimentación">
+          <option value="Admisión / Informes">
+          <option value="Recursos Humanos">
+          <option value="Administración">
+          <option value="Mantenimiento">
+          <option value="Sistemas / Informática">
+          <option value="Seguridad">
+          <option value="Limpieza">
+        </datalist>
+      </div>
+      <div class="field">
+        <label for="do_funcion">Función / Puesto<span class="req" aria-label="obligatorio">*</span></label>
+        <input type="text" id="do_funcion" name="do_funcion" list="dl_funciones" required autocomplete="off">
+        <datalist id="dl_funciones">
+          <option value="Médico/a">
+          <option value="Enfermero/a">
+          <option value="Técnico/a en Enfermería">
+          <option value="Kinesiólogo/a">
+          <option value="Bioquímico/a">
+          <option value="Técnico/a en Laboratorio">
+          <option value="Técnico/a en Imágenes">
+          <option value="Farmacéutico/a">
+          <option value="Nutricionista">
+          <option value="Psicólogo/a">
+          <option value="Trabajador/a Social">
+          <option value="Administrativo/a">
+          <option value="Camillero/a">
+          <option value="Asistencia de Enfermería">
+          <option value="Auxiliar de Limpieza">
+          <option value="Personal de Mantenimiento">
+          <option value="Personal de Seguridad">
+        </datalist>
+      </div>
+    </div>
+    <div class="field">
+      <label for="do_codigo">Código del perfil del puesto en TASY<span class="req" aria-label="obligatorio">*</span>
+        <span class="hint">Código alfanumérico del perfil en el sistema: PP-(Iniciales del servicio)-N° interno de documento.</span>
+      </label>
+      <input type="text" id="do_codigo" name="do_codigo" placeholder="PP-XXX-000" required autocomplete="off">
+    </div>
+  </div>
+
+  <div class="notice">
+    <h4>Antes de continuar, tenga presente</h4>
+    Esta evaluación se fundamenta en el perfil de puesto vigente del agente. Téngalo a la vista al completar el formulario.
+    <ul>
+      <li><span class="escala-item">CUMPLE:</span> satisface plenamente lo esperado.</li>
+      <li><span class="escala-item">CUMPLE PARCIALMENTE:</span> cumple de manera irregular o incompleta; requiere ajustes o medidas.</li>
+      <li><span class="escala-item">NO CUMPLE:</span> presenta fallas reiteradas que comprometen la calidad o la seguridad.</li>
+    </ul>
+    <ul>
+      <li>Fundamente cada valoración con al menos un ejemplo observado, especialmente ante los cumplimientos parciales o los no cumplimiento.</li>
+      <li>Toda tarea excepcional o no contemplada, o correcciones a realizar en el perfil debe consignarse en la sección Observaciones.</li>
+      <li>Los resultados podrán compartirse en una instancia formal de devolución, individual o grupal.</li>
+    </ul>
+  </div>
+
+  <div class="pblock">
+    <div class="grid2">
+      <div class="field">
+        <label for="periodo_desde">Período evaluado (desde)<span class="req" aria-label="obligatorio">*</span></label>
+        <input type="date" id="periodo_desde" name="periodo_desde" required>
+      </div>
+      <div class="field">
+        <label for="periodo_hasta">Período evaluado (hasta)<span class="req" aria-label="obligatorio">*</span></label>
+        <input type="date" id="periodo_hasta" name="periodo_hasta" required>
+      </div>
+    </div>
+  </div>
+
+  <div class="pblock">
+    <div class="section-title alt">Tareas y responsabilidades</div>
+    <div class="section-desc">
+      Evalúa el nivel de cumplimiento de lo qué hace el personal a cargo: el cumplimiento efectivo de las funciones, tareas y responsabilidades concretas que su perfil de puesto le asigna. El foco está puesto en la ejecución observable del trabajo cotidiano en tiempo, forma y calidad. Cuando detecte un deficit o mejora, indique la necesidad de capacitación hacia el entrenamiento operativo (en servicio, actualización de procedimientos, inducción a nuevos procesos, etc).
+    </div>
+
+    <fieldset class="nivel-field">
+      <legend>Nivel de cumplimiento<span class="req" aria-label="obligatorio">*</span></legend>
+      <select id="tareas_nivel" name="tareas_nivel" class="nivel-select" required aria-required="true">
+        <option value="" disabled selected>Seleccione una opción</option>
+        <option value="Cumple">Cumple</option>
+        <option value="Cumple parcialmente">Cumple parcialmente</option>
+        <option value="No cumple">No cumple</option>
+      </select>
+    </fieldset>
+
+    <div class="field">
+      <label for="tareas_evidencia">Ejemplo o evidencia observable<span class="req" aria-label="obligatorio">*</span>
+        <span class="hint">Además de la valoración general, puede identificar y valorar una por una las tareas críticas del puesto. Tómelas del perfil de puesto vigente.</span>
+      </label>
+      <textarea id="tareas_evidencia" name="tareas_evidencia" class="tall"></textarea>
+    </div>
+    <div class="field">
+      <label for="tareas_capacitacion">De existir necesidad de capacitación, explicitar y especificar prioridad
+        <span class="hint">Especifique la tarea a reforzar y la capacitación operativa que la resolvería (ej.: entrenamiento en servicio, actualización de protocolo).</span>
+      </label>
+      <textarea id="tareas_capacitacion" name="tareas_capacitacion"></textarea>
+    </div>
+    <div class="field">
+      <label for="tareas_observaciones">Observaciones
+        <span class="hint">Espacio para señalar toda tarea excepcional o no contemplada en el perfil, y para identificar actualizaciones al perfil de puesto.</span>
+      </label>
+      <textarea id="tareas_observaciones" name="tareas_observaciones"></textarea>
+    </div>
+  </div>
+
+  <div class="pblock">
+    <div class="section-title alt">Competencias y habilidades</div>
+    <div class="section-desc">
+      Evalúa el nivel de dominio de cómo lo hace el agente: los conocimientos, destrezas y actitudes que pone en juego para desempeñar su puesto (técnicas, comunicacionales, de razonamiento, de trabajo en equipo o de gestión), más allá de una tarea puntual. Cuando detecte una brecha, indique la necesidad de capacitación hacia el desarrollo de la competencia (curso, taller, mentoría, práctica supervisada).
+    </div>
+
+    <fieldset class="nivel-field">
+      <legend>Nivel de cumplimiento<span class="req" aria-label="obligatorio">*</span></legend>
+      <select id="competencias_nivel" name="competencias_nivel" class="nivel-select" required aria-required="true">
+        <option value="" disabled selected>Seleccione una opción</option>
+        <option value="Cumple">Cumple</option>
+        <option value="Cumple parcialmente">Cumple parcialmente</option>
+        <option value="No cumple">No cumple</option>
+      </select>
+    </fieldset>
+
+    <div class="field">
+      <label for="competencias_evidencia">Ejemplo o evidencia observable<span class="req" aria-label="obligatorio">*</span></label>
+      <textarea id="competencias_evidencia" name="competencias_evidencia" class="tall"></textarea>
+    </div>
+    <div class="field">
+      <label for="competencias_capacitacion">De existir necesidad de capacitación, explicitar y especificar
+        <span class="hint">Especifique la competencia o habilidad a desarrollar y la acción formativa recomendada (curso, taller, mentoría, asesoramiento).</span>
+      </label>
+      <textarea id="competencias_capacitacion" name="competencias_capacitacion"></textarea>
+    </div>
+  </div>
+
+  <div class="pblock">
+    <div class="section-title alt">Formación complementaria</div>
+    <div class="section-desc">
+      Aprovechamiento y actualización de capacitaciones adicionales requeridas o deseables para el mejor desempeño del puesto.
+    </div>
+
+    <fieldset class="nivel-field">
+      <legend>Nivel de cumplimiento<span class="req" aria-label="obligatorio">*</span></legend>
+      <select id="formacion_nivel" name="formacion_nivel" class="nivel-select" required aria-required="true">
+        <option value="" disabled selected>Seleccione una opción</option>
+        <option value="Cumple">Cumple</option>
+        <option value="Cumple parcialmente">Cumple parcialmente</option>
+        <option value="No cumple">No cumple</option>
+        <option value="No aplica">No aplica</option>
+      </select>
+    </fieldset>
+
+    <div class="field">
+      <label for="formacion_evidencia">Ejemplo o evidencia observable</label>
+      <textarea id="formacion_evidencia" name="formacion_evidencia" class="tall"></textarea>
+    </div>
+  </div>
+
+  <div class="bloque-cierre">
+
+    <div class="pblock">
+      <div class="section-title">Objetivo del puesto</div>
+      <div class="section-desc">
+        Finalmente, señale el nivel en que el agente contribuye efectivamente al cumplimiento del propósito general definido en su perfil de puesto.
+      </div>
+
+      <fieldset class="nivel-field">
+        <legend>Nivel de cumplimiento<span class="req" aria-label="obligatorio">*</span></legend>
+        <select id="nivel_objetivo" name="nivel_objetivo" class="nivel-select" required aria-required="true">
+          <option value="" disabled selected>Seleccione una opción</option>
+          <option value="Cumple">Cumple</option>
+          <option value="Cumple parcialmente">Cumple parcialmente</option>
+          <option value="No cumple">No cumple</option>
+        </select>
+      </fieldset>
+
+      <div id="contenedor_fundamentacion" style="display: none; margin-top: 16px;">
+        <div class="field">
+          <label for="objetivo_fundamentacion"><strong style="color: var(--blue);">Fundamentación o justificación</strong>
+            <span class="hint" id="hint_fundamentacion">Especifique o amplíe la evaluación.</span>
+          </label>
+          <textarea id="objetivo_fundamentacion" name="objetivo_fundamentacion" placeholder="Escriba aquí la justificación..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">Cierre de la evaluación</div>
+
+    <div class="lugar-fecha field always-print">
+      <label for="lugar_fecha">Fecha de hoy</label>
+      <input type="date" id="lugar_fecha" name="lugar_fecha">
+    </div>
+
+    <div class="firmas">
+      <div class="firma-box">
+        <div class="firma-linea"></div>
+        <div class="firma-caption"><strong>Firma, aclaración y DNI del Evaluador</strong></div>
+      </div>
+      <div class="firma-box">
+        <div class="firma-linea"></div>
+        <div class="firma-caption"><strong>Firma, aclaración y DNI del Evaluado</strong></div>
+      </div>
+    </div>
+
+  </div>
+
+  </div>
+
+</form>
+
+<div class="status-msg" id="statusMsg" aria-live="polite"></div>
+
+<div class="barra-flotante">
+  <div class="progreso-info">
+    <span class="progreso-texto" id="progresoTexto">0/20 campos completos</span>
+    <span class="autosave-texto" id="autosaveTexto"></span>
+  </div>
+  <div class="botones-accion">
+    <button type="button" class="btn-accion btn-validar" id="btnValidar">✓ Verificar</button>
+    <button type="button" class="btn-accion btn-imprimir" id="btnImprimir">🖨 Imprimir / PDF</button>
+    <button type="button" class="btn-accion btn-siguiente" id="btnSiguiente">➜ Siguiente Evaluación</button>
+  </div>
+</div>
+
+<div class="footer-note">
+  Hospital Central Dr. Ramón Carrillo — Documento de uso interno. Consultas: <a href="mailto:calidad@hrcsl.ar" style="color:#8a99a0;">calidad@hrcsl.ar</a>
+</div>
+
+<script>
+  // ==========================================================
+  // 1. CONFIGURACIÓN DEL REGISTRO (Google Apps Script)
+  // ==========================================================
+  const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbzLK1Cdxge49lJbSKgXPMLe4eb-WQL1qayzNmcIBWR8M0bTegKylAkw-3PxriUeDfNPQA/exec"; 
+
+  function recopilarDatos() {
+    const data = {};
+    const campos = [
+      'ev_apellido', 'ev_nombre', 'ev_cargo',
+      'do_apellido', 'do_nombre', 'do_dni', 'do_servicio', 'do_funcion', 'do_codigo',
+      'periodo_desde', 'periodo_hasta',
+      'tareas_nivel', 'tareas_evidencia', 'tareas_capacitacion', 'tareas_observaciones',
+      'competencias_nivel', 'competencias_evidencia', 'competencias_capacitacion',
+      'formacion_nivel', 'formacion_evidencia',
+      'nivel_objetivo', 'objetivo_fundamentacion',
+      'lugar_fecha'
+    ];
+    campos.forEach(id => {
+      const el = document.getElementById(id);
+      data[id] = el ? el.value.trim() : '';
+    });
+    return data;
+  }
+
+  async function enviarAGoogleSheets(datos) {
+    if (!URL_APPS_SCRIPT || URL_APPS_SCRIPT === "PEGA_AQUI_TU_URL_DE_APPS_SCRIPT") {
+      return; 
+    }
+    try {
+      await fetch(URL_APPS_SCRIPT, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8',
+        },
+        body: JSON.stringify(datos)
+      });
+    } catch (error) {
+      console.error("Error al enviar datos al registro:", error);
+    }
+  }
+  // ==========================================================
+
+  const form = document.getElementById('evalForm');
+  const statusMsg = document.getElementById('statusMsg');
+  const nivelSelects = document.querySelectorAll('select.nivel-select');
+  const progresoTexto = document.getElementById('progresoTexto');
+  const progresoFill = document.getElementById('progresoFill');
+  const progresoLinea = document.getElementById('progresoLinea');
+  const autosaveTexto = document.getElementById('autosaveTexto');
+  const DRAFT_KEY = 'evaluacion_desempeno_borrador';
+
+  function pintarNivel(select){
+    select.classList.remove('val-cumple', 'val-parcial', 'val-nocumple');
+    if (select.value === 'Cumple') select.classList.add('val-cumple');
+    else if (select.value === 'Cumple parcialmente') select.classList.add('val-parcial');
+    else if (select.value === 'No cumple') select.classList.add('val-nocumple');
+  }
+
+  nivelSelects.forEach(sel => {
+    sel.addEventListener('change', () => {
+      pintarNivel(sel);
+      actualizarValidacionDinamica();
+    });
+  });
+
+  function actualizarValidacionDinamica(){
+    actualizarEvidenciaObligatoria('tareas_nivel', 'tareas_evidencia');
+    actualizarEvidenciaObligatoria('competencias_nivel', 'competencias_evidencia');
+    actualizarFormacionEvidencia('formacion_nivel', 'formacion_evidencia');
+    actualizarFundamentacionObjetivo('nivel_objetivo');
+  }
+
+  function actualizarEvidenciaObligatoria(nivelId, evidenciaId){
+    const selectNivel = document.getElementById(nivelId);
+    const inputEvidencia = document.getElementById(evidenciaId);
+    if (!selectNivel || !inputEvidencia) return;
+    const fieldContainer = inputEvidencia.closest('.field');
+    if (!fieldContainer) return;
+    const labelElement = fieldContainer.querySelector('label');
+    if (!labelElement) return;
+    const esRequerido = selectNivel.value === 'Cumple parcialmente' || selectNivel.value === 'No cumple';
+    if (esRequerido) {
+      inputEvidencia.setAttribute('required', '');
+      inputEvidencia.setAttribute('aria-required', 'true');
+      if (!labelElement.querySelector('.req')) {
+        const reqSpan = document.createElement('span');
+        reqSpan.className = 'req';
+        reqSpan.setAttribute('aria-label', 'obligatorio');
+        reqSpan.textContent = '*';
+        labelElement.appendChild(reqSpan);
+      }
+    } else {
+      inputEvidencia.removeAttribute('required');
+      inputEvidencia.removeAttribute('aria-required');
+      const reqSpan = labelElement.querySelector('.req');
+      if (reqSpan) reqSpan.remove();
+    }
+  }
+
+  function actualizarFormacionEvidencia(nivelId, evidenciaId){
+    const selectNivel = document.getElementById(nivelId);
+    const inputEvidencia = document.getElementById(evidenciaId);
+    if (!selectNivel || !inputEvidencia) return;
+    const fieldContainer = inputEvidencia.closest('.field');
+    if (!fieldContainer) return;
+    const labelElement = fieldContainer.querySelector('label');
+    if (!labelElement) return;
+    const esRequerido = selectNivel.value !== '' && selectNivel.value !== 'No aplica';
+    if (esRequerido) {
+      inputEvidencia.setAttribute('required', '');
+      inputEvidencia.setAttribute('aria-required', 'true');
+      if (!labelElement.querySelector('.req')) {
+        const reqSpan = document.createElement('span');
+        reqSpan.className = 'req';
+        reqSpan.setAttribute('aria-label', 'obligatorio');
+        reqSpan.textContent = '*';
+        labelElement.appendChild(reqSpan);
+      }
+    } else {
+      inputEvidencia.removeAttribute('required');
+      inputEvidencia.removeAttribute('aria-required');
+      const reqSpan = labelElement.querySelector('.req');
+      if (reqSpan) reqSpan.remove();
+    }
+  }
+
+  function actualizarFundamentacionObjetivo(nivelId){
+    const selectNivel = document.getElementById(nivelId);
+    if (!selectNivel) return;
+    const contenedorFundamentacion = document.getElementById('contenedor_fundamentacion');
+    const hintFundamentacion = document.getElementById('hint_fundamentacion');
+    const textareaFundamentacion = document.getElementById('objetivo_fundamentacion');
+    if (!contenedorFundamentacion) return;
+    const valor = selectNivel.value;
+    if (valor === 'No cumple') {
+      contenedorFundamentacion.style.display = 'block';
+      if (hintFundamentacion) hintFundamentacion.textContent = 'Especifique o amplíe la evaluación negativa de desempeño.';
+      if (textareaFundamentacion) textareaFundamentacion.placeholder = 'Describa los motivos por los cuales no cumple con el objetivo...';
+    } else if (valor === 'Cumple parcialmente') {
+      contenedorFundamentacion.style.display = 'block';
+      if (hintFundamentacion) hintFundamentacion.textContent = 'Especifique sintéticamente qué mejora debe realizar para el siguiente período de evaluación.';
+      if (textareaFundamentacion) textareaFundamentacion.placeholder = 'Describa las mejoras esperadas para el próximo período...';
+    } else {
+      contenedorFundamentacion.style.display = 'none';
+    }
+  }
+
+  function camposDeProgreso(){
+    return Array.from(document.querySelectorAll('.pblock .field, .pblock .nivel-field'));
+  }
+  function campoTieneValor(campo){
+    const input = campo.querySelector('input, textarea, select');
+    return !!input && input.value.trim() !== '';
+  }
+  function actualizarProgreso(){
+    const campos = camposDeProgreso();
+    const total = campos.length;
+    const completos = campos.filter(campoTieneValor).length;
+    const pct = total ? Math.round((completos / total) * 100) : 0;
+    progresoTexto.textContent = `${completos}/${total} campos completos`;
+    progresoFill.style.width = pct + '%';
+    progresoLinea.setAttribute('aria-valuenow', String(completos));
+    progresoLinea.setAttribute('aria-valuemax', String(total));
+  }
+
+  let autosaveTimer = null;
+  function recolectarDatos(){
+    const datos = {};
+    form.querySelectorAll('input, textarea, select').forEach(el => {
+      if (el.name) datos[el.name] = el.value;
+    });
+    return datos;
+  }
+  async function guardarBorrador(){
+    if (!window.storage) return;
+    try{
+      await window.storage.set(DRAFT_KEY, JSON.stringify(recolectarDatos()), false);
+      const hora = new Date().toLocaleTimeString('es-AR', { hour:'2-digit', minute:'2-digit' });
+      autosaveTexto.textContent = 'Borrador guardado ' + hora;
+    }catch(e){
+      autosaveTexto.textContent = '';
+    }
+  }
+  function programarGuardado(){
+    if (!window.storage) return;
+    autosaveTexto.textContent = 'Guardando…';
+    clearTimeout(autosaveTimer);
+    autosaveTimer = setTimeout(guardarBorrador, 900);
+  }
+  async function restaurarBorrador(){
+    if (!window.storage) return;
+    try{
+      const res = await window.storage.get(DRAFT_KEY, false);
+      if (!res || !res.value) return;
+      const datos = JSON.parse(res.value);
+      Object.keys(datos).forEach(nombre => {
+        if (!datos[nombre]) return;
+        const el = form.querySelector(`[name="${nombre}"]`);
+        if (el) el.value = datos[nombre];
+      });
+      nivelSelects.forEach(pintarNivel);
+      autosaveTexto.textContent = 'Se restauró un borrador guardado';
+    }catch(e){}
+  }
+
+  form.addEventListener('input', () => { actualizarProgreso(); programarGuardado(); });
+  form.addEventListener('change', () => { actualizarProgreso(); programarGuardado(); });
+
+  window.addEventListener('beforeunload', (e) => {
+    if (camposDeProgreso().some(campoTieneValor)){
+      e.preventDefault();
+      e.returnValue = '';
+    }
+  });
+
+  document.getElementById('btnValidar').addEventListener('click', () => {
+    const valid = form.reportValidity();
+    if (valid) {
+      statusMsg.textContent = '✓ Todos los campos obligatorios están completos.';
+      statusMsg.className = 'status-msg ok';
+    } else {
+      statusMsg.textContent = '⚠ Hay campos obligatorios sin completar. Revíselos antes de imprimir.';
+      statusMsg.className = 'status-msg err';
+    }
+    setTimeout(() => { statusMsg.textContent = ''; statusMsg.className = 'status-msg'; }, 5000);
+  });
+
+  // ==========================================================
+  // 2. MODIFICACIÓN DEL BOTÓN IMPRIMIR (Envío silencioso + print)
+  // ==========================================================
+  document.getElementById('btnImprimir').addEventListener('click', () => {
+    const datos = recopilarDatos();
+    enviarAGoogleSheets(datos); // Registro en segundo plano (no bloquea la impresión)
+    window.print();
+  });
+
+  const CAMPOS_A_CONSERVAR = new Set([
+    'ev_apellido', 'ev_nombre', 'ev_cargo',
+    'do_servicio', 'do_funcion', 'do_codigo',
+    'periodo_desde', 'periodo_hasta',
+    'lugar_fecha'
+  ]);
+
+  // ==========================================================
+  // 3. MODIFICACIÓN DEL BOTÓN SIGUIENTE (Envío silencioso + limpieza)
+  // ==========================================================
+  document.getElementById('btnSiguiente').addEventListener('click', async () => {
+    const mensaje = '¿Preparar el formulario para evaluar a la siguiente persona?\n\n'
+      + 'Se conservan: datos del evaluador, Servicio/Área, Función/Puesto, código del perfil en TASY, período evaluado y la fecha de hoy.\n'
+      + 'Se borran: apellido, nombre y DNI del evaluado, y todas las valoraciones (Tareas y responsabilidades, Competencias y habilidades, Formación complementaria y Objetivo del puesto). Si no guardó o imprimió la evaluación presione Cancelar, si ya lo hizo presione Aceptar';
+
+    if (!confirm(mensaje)) return;
+
+    // Registro antes de limpiar
+    const datos = recopilarDatos();
+    await enviarAGoogleSheets(datos);
+
+    form.querySelectorAll('input[name], textarea[name], select[name]').forEach(el => {
+      if (!CAMPOS_A_CONSERVAR.has(el.name)) el.value = '';
+    });
+
+    nivelSelects.forEach(sel => {
+      if (!CAMPOS_A_CONSERVAR.has(sel.name)) {
+        sel.classList.remove('val-cumple', 'val-parcial', 'val-nocumple');
+      }
+    });
+
+    actualizarValidacionDinamica();
+    actualizarProgreso();
+    programarGuardado();
+
+    const doApellido = document.getElementById('do_apellido');
+    if (doApellido) doApellido.focus();
+
+    statusMsg.textContent = 'Listo para la siguiente evaluación.';
+    statusMsg.className = 'status-msg ok';
+    setTimeout(() => { statusMsg.textContent = ''; statusMsg.className = 'status-msg'; }, 3000);
+  });
+
+  const printValueMap = new Map();
+  document.querySelectorAll('textarea').forEach(ta => {
+    const div = document.createElement('div');
+    div.className = 'print-value';
+    ta.insertAdjacentElement('afterend', div);
+    printValueMap.set(ta, div);
+  });
+
+  function estaVacio(campo){
+    if (!campo) return true;
+    const input = campo.querySelector('input, textarea, select');
+    if (!input) return false;
+    return input.value.trim() === '';
+  }
+
+  function formatearFecha(valorISO){
+    const partes = valorISO.split('-');
+    if (partes.length !== 3) return valorISO;
+    const [y, m, d] = partes;
+    return `${d}/${m}/${y}`;
+  }
+
+  const notasSeccionVacia = [];
+
+  function prepararImpresion(){
+    document.querySelectorAll('.field, .nivel-field').forEach(campo => {
+      if (campo.classList.contains('always-print')) return;
+      if (estaVacio(campo)) campo.classList.add('print-hide');
+    });
+
+    document.querySelectorAll('.pblock').forEach(bloque => {
+      const campos = bloque.querySelectorAll('.field, .nivel-field');
+      const algunoVisible = Array.from(campos).some(c => !c.classList.contains('print-hide'));
+      if (campos.length === 0 || algunoVisible) return;
+      const titulo = bloque.querySelector('.section-title');
+      if (titulo) {
+        const nota = document.createElement('div');
+        nota.className = 'print-empty-note';
+        nota.textContent = '— Sección no completada —';
+        titulo.insertAdjacentElement('afterend', nota);
+        notasSeccionVacia.push(nota);
+      } else {
+        bloque.classList.add('print-hide');
+      }
+    });
+
+    printValueMap.forEach((div, ta) => {
+      div.textContent = ta.value.trim();
+    });
+
+    const apellido = document.getElementById('do_apellido').value.trim();
+    const nombre = document.getElementById('do_nombre').value.trim();
+    const evaluado = [apellido, nombre].filter(Boolean).join(', ');
+    const servicio = document.getElementById('do_servicio').value.trim();
+    const desde = document.getElementById('periodo_desde').value;
+    const hasta = document.getElementById('periodo_hasta').value;
+    const partes = [];
+    if (evaluado) partes.push('Evaluado: ' + evaluado);
+    if (servicio) partes.push('Servicio: ' + servicio);
+    if (desde || hasta) partes.push('Período: ' + (desde ? formatearFecha(desde) : '__/__/____') + ' al ' + (hasta ? formatearFecha(hasta) : '__/__/____'));
+    const runningHeader = document.getElementById('printRunningHeader');
+    runningHeader.textContent = 'Evaluación de Desempeño' + (partes.length ? '  •  ' + partes.join('   •   ') : '');
+
+    document.body.classList.toggle('form-invalid', !form.checkValidity());
+  }
+
+  function restaurarPantalla(){
+    document.querySelectorAll('.print-hide').forEach(el => el.classList.remove('print-hide'));
+    notasSeccionVacia.forEach(n => n.remove());
+    notasSeccionVacia.length = 0;
+    document.body.classList.remove('form-invalid');
+  }
+
+  window.addEventListener('beforeprint', prepararImpresion);
+  window.addEventListener('afterprint', restaurarPantalla);
+
+  restaurarBorrador().then(() => {
+    actualizarProgreso();
+    actualizarValidacionDinamica();
+  });
+  actualizarProgreso();
+  actualizarValidacionDinamica();
+</script>
+
+</body>
+</html>
